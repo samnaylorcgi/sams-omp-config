@@ -1,0 +1,125 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "$colour_palette": "https://catppuccin.com/palette/#frappe",
+  "palette": {
+    "rosewater": "#f2d5cf",
+    "flamingo": "#eebebe",
+    "pink": "#f4b8e4",
+    "mauve": "#ca9ee6",
+    "red": "#e78284",
+    "maroon": "#ea999c",
+    "peach": "#ef9f76",
+    "yellow": "#e5c890",
+    "green": "#a6d189",
+    "teal": "#81c8be",
+    "sky": "#99d1db",
+    "sapphire": "#85c1dc",
+    "blue": "#8caaee",
+    "lavender": "#babbf1",
+    "text": "#c6d0f5",
+    "subtext1": "#b5bfe2",
+    "subtext0": "#a5adce",
+    "overlay2": "#949cbb",
+    "overlay1": "#838ba7",
+    "overlay0": "#737994",
+    "surface2": "#626880",
+    "surface1": "#51576d",
+    "surface0": "#414559",
+    "base": "#303446",
+    "mantle": "#292c3c",
+    "crust": "#232634"
+  },
+  "blocks": [
+    {
+      "alignment": "left",
+      "segments": [
+        {
+          "foreground": "p:text",
+          "style": "plain",
+          "template": "{{ .UserName }} ",
+          "type": "session"
+        },
+        {
+          "foreground": "p:blue",
+          "options": {
+            "style": "agnoster_short",
+            "max_depth": 5,
+            "folder_icon": "\uf07b",
+            "folder_separator_icon": " \ue0b1 ",
+            "home_icon": "\ueb06"
+          },
+          "style": "plain",
+          "template": "{{ .Path }}",
+          "type": "path"
+        }
+      ],
+      "type": "prompt"
+    },
+    {
+      "alignment": "right",
+      "segments": [
+        {
+          "type": "java",
+          "template": "\ue738 {{ .Full }} ",
+          "background": "p:sapphire",
+          "foreground": "p:surface0",
+          "style": "diamond",
+          "leading_diamond": "\ue0b6"
+        },
+        {
+          "type": "go",
+          "template": " \ue627 {{ .Full }} ",
+          "background": "p:sapphire",
+          "foreground": "p:base",
+          "style": "diamond",
+          "leading_diamond": "\ue0b6"
+        },
+        {
+          "type": "python",
+          "template": "\ue235 {{ .Full }} ",
+          "background": "p:sapphire",
+          "foreground": "p:base",
+          "style": "diamond",
+          "leading_diamond": "\ue0b6"
+        },
+        {
+          "background": "p:yellow",
+          "foreground": "p:base",
+          "options": {
+            "branch_ahead_icon": "<p:base>\u21e1 </>",
+            "branch_behind_icon": "<p:base>\u21e3 </>",
+            "branch_icon": " \ue725 ",
+            "fetch_status": true,
+            "fetch_upstream_icon": true
+          },
+          "style": "diamond",
+          "leading_diamond": "\ue0b6",
+          "template": "{{ .UpstreamIcon }}{{ .HEAD }}{{if .BranchStatus }} {{ .BranchStatus }}{{ end }}{{ if .Working.Changed }} <p:base>*</>{{ .Working.String }}{{ end }}{{ if and (.Working.Changed) (.Staging.Changed) }} |{{ end }}{{ if .Staging.Changed }} \uf046 {{ .Staging.String }}{{ end }}{{ if gt .StashCount 0 }} \ueb4b {{ .StashCount }}{{ end }} ",
+          "type": "git"
+        }
+      ],
+      "type": "prompt"
+    },
+    {
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "foreground": "p:green",
+          "foreground_templates": [
+            "{{ if gt .Code 0 }}p:red{{ end }}"
+          ],
+          "options": {
+            "always_enabled": true
+          },
+          "style": "plain",
+          "template": "\u276f ",
+          "type": "status"
+        }
+      ],
+      "type": "prompt"
+    }
+  ],
+  "console_title_template": "{{ .UserName }} :: {{ .Path }}",
+  "version": 4
+}
