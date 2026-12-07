@@ -36,7 +36,7 @@
         {
           "foreground": "p:text",
           "style": "plain",
-          "template": "{{ .UserName }} ",
+          "template": "   {{ .UserName }} ",
           "type": "session"
         },
         {
@@ -45,7 +45,7 @@
             "style": "agnoster_short",
             "max_depth": 5,
             "folder_icon": "\uf07b",
-            "folder_separator_icon": " \ue0b1 ",
+            "folder_separator_icon": " | ",
             "home_icon": "\ueb06"
           },
           "style": "plain",
@@ -96,20 +96,6 @@
           "leading_diamond": "\ue0b6",
           "template": "{{ .UpstreamIcon }}{{ .HEAD }}{{if .BranchStatus }} {{ .BranchStatus }}{{ end }}{{ if .Working.Changed }} <p:base>*</>{{ .Working.String }}{{ end }}{{ if and (.Working.Changed) (.Staging.Changed) }} |{{ end }}{{ if .Staging.Changed }} \uf046 {{ .Staging.String }}{{ end }}{{ if gt .StashCount 0 }} \ueb4b {{ .StashCount }}{{ end }} ",
           "type": "git"
-        },
-        {
-          "type": "owm",
-          "style": "diamond",
-          "leading_diamond": "\ue0b6",
-          "foreground": "p:base",
-          "background": "p:sky",
-          "template": "{{.Weather}} ({{.Temperature}}{{.UnitIcon}}) ",
-          "options": {
-            "api_key": "abc1c16a9c2a3a1a8f0cacdc6a55d383",
-            "location": "STEETON,GB",
-            "units": "metric",
-            "http_timeout": 500
-          }
         }
       ],
       "type": "prompt"
@@ -118,6 +104,16 @@
       "alignment": "left",
       "newline": true,
       "segments": [
+        {
+          "type": "executiontime",
+          "style": "plain",
+          "foreground": "p:text",
+          "template": "{{ .FormattedMs }} ",
+          "options": {
+            "style": "lucky7",
+            "always_enabled": true
+          }
+        },
         {
           "foreground": "p:green",
           "foreground_templates": [
